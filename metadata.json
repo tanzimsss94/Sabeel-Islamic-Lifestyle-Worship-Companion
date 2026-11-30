@@ -1,0 +1,6 @@
+{
+  "name": "Sabeel",
+  "description": "Offline-first bilingual (Bengali & English) daily Islamic worship tracker for prayers, adhkar, Quran, qada, tasbih, streaks, and gentle reflection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
