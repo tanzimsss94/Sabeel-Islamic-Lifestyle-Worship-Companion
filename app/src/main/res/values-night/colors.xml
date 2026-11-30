@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sabeel_widget_bg">#FF0B1613</color>
+    <color name="sabeel_widget_surface">#FF12211C</color>
+    <color name="sabeel_widget_surface_2">#FF182B24</color>
+    <color name="sabeel_widget_text">#FFF2EEE3</color>
+    <color name="sabeel_widget_text_secondary">#9EF2EEE3</color>
+    <color name="sabeel_widget_accent">#FF3FB68B</color>
+    <color name="sabeel_widget_accent_soft">#293FB68B</color>
+    <color name="sabeel_widget_gold">#FFD8B66B</color>
+    <color name="sabeel_widget_gold_soft">#2ED8B66B</color>
+    <color name="sabeel_widget_border">#18F2EEE3</color>
+</resources>

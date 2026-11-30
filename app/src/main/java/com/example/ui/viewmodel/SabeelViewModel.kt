@@ -32,6 +32,7 @@ import com.example.domain.ReflectionMood
 import com.example.domain.StreakSummary
 import com.example.notifications.InAppReminderBanner
 import com.example.notifications.ReminderScheduler
+import com.example.widget.SabeelPrayerWidgetProvider
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -388,6 +389,7 @@ class SabeelViewModel(application: Application) : AndroidViewModel(application) 
             repository.saveSettings(next)
                 .onSuccess {
                     ReminderScheduler.scheduleAllForTodayAndTomorrow(getApplication(), next)
+                    SabeelPrayerWidgetProvider.requestUpdate(getApplication())
                 }
                 .onFailure {
                     storageErrorFlow.value = it.localizedMessage ?: "Settings save failed"
@@ -455,6 +457,7 @@ class SabeelViewModel(application: Application) : AndroidViewModel(application) 
                     optimisticSettings.value = null
                     optimisticLogs.value = emptyMap()
                     ReminderScheduler.scheduleAllForTodayAndTomorrow(getApplication(), res.data.settings)
+                    SabeelPrayerWidgetProvider.requestUpdate(getApplication())
                     showToast(strings.importSuccessToast)
                 }
                 is BackupValidationResult.Invalid -> {
@@ -477,6 +480,7 @@ class SabeelViewModel(application: Application) : AndroidViewModel(application) 
                     optimisticLogs.value = emptyMap()
                     optimisticSettings.value = null
                     ReminderScheduler.cancelAll(getApplication())
+                    SabeelPrayerWidgetProvider.requestUpdate(getApplication())
                     showToast(strings.resetCompletedToast)
                 }
                 .onFailure {
@@ -561,9 +565,13 @@ class SabeelViewModel(application: Application) : AndroidViewModel(application) 
         dailySaveJob?.cancel()
         dailySaveJob = viewModelScope.launch {
             delay(500)
-            repository.saveDailyLog(updated).onFailure {
-                storageErrorFlow.value = it.localizedMessage ?: "Could not save daily log"
-            }
+            repository.saveDailyLog(updated)
+                .onSuccess {
+                    SabeelPrayerWidgetProvider.requestUpdate(getApplication())
+                }
+                .onFailure {
+                    storageErrorFlow.value = it.localizedMessage ?: "Could not save daily log"
+                }
         }
     }
 }
